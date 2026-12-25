@@ -1,0 +1,9 @@
+[project]
+name = "jafria-tracker"
+version = "1.0.0"
+description = "Fiqh-e-Jafria Namaz Timings"
+requires-python = ">=3.9"
+dependencies = [
+    "flet>=0.25.0",
+    "requests>=2.31.0",
+]
