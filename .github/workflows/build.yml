@@ -3,7 +3,7 @@ name: Build Windows EXE and Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [ master, main ]
+    branches: [main]
 
 jobs:
   build-android:
@@ -15,7 +15,9 @@ jobs:
           python-version: "3.12"
       - run: pip install flet requests
       - run: flet build apk
-      - uses: a               droid-APK
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Android-APK
           path: build/apk/*.apk
 
   build-windows:
@@ -31,5 +33,3 @@ jobs:
         with:
           name: Windows-EXE
           path: build/windows/
-  
- 
