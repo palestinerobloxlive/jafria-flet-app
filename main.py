@@ -39,7 +39,7 @@ def main(page: ft.Page):
         months = sorted({(today.year, today.month), ((today + timedelta(days=30)).year, (today + timedelta(days=30)).month)})
         for y, m in months:
             try:
-                api_url = "https://aladhan.com" + f"/v1/calendarByCity/{y}/{m}"
+                api_url = "https://api.aladhan.com" + f"/v1/calendarByCity/{y}/{m}"
                 res = requests.get(api_url, params={"city": city, "country": country, "method": 0}, timeout=10).json()
                 if res.get("code") == 200:
                     for d in res["data"]:
